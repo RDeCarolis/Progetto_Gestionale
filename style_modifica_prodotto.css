@@ -1,0 +1,112 @@
+body {
+    background: #d2d2d2;
+    font-family: Arial, sans-serif;
+}
+
+.modifica-container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.13);
+    padding: 32px 28px;
+}
+
+.modifica-container h2 {
+    margin-bottom: 18px;
+    color: #005dc1;
+    text-align: center;
+}
+
+.modifica-container label {
+    font-weight: bold;
+    color: #333;
+}
+
+.modifica-container input[type="text"] {
+    width: 100%;
+    padding: 7px 10px;
+    margin-top: 4px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+textarea[name="descrizione"],
+textarea[name="specifiche"] {
+    width: 60%;
+    min-width: 200px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.salva-btn {
+    background: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 25px;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.torna-btn {
+    background: #4b42ff;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 5px 15px;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 50px;
+}
+
+.messaggio {
+    background: #d4edda;
+    color: #155724;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.galleria-allegati {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px 40px;
+    margin-bottom: 30px;
+    justify-content: space-evenly;
+}
+
+.thumb-wrapper {
+    width: 180px;
+    min-height: 180px;
+    display: flex;
+    margin-bottom: 10px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.thumb-img {
+    max-width: 160px;
+    max-height: 160px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+    margin-bottom: 8px;
+}
+
+.generic-icon {
+    font-size: 3em;
+    margin-bottom: 8px;
+}
+
+.caption {
+    font-size: 0.95em;
+    text-align: center;
+    color: #333;
+}

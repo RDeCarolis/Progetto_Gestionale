@@ -1,0 +1,186 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #4f4f4f;
+    margin: 0;
+    padding: 20px;
+}
+
+h2, h3 {
+    text-align: center;
+    color: #ffffff;
+}
+
+.credenziali {
+	display: flex;
+	justify-content: center;
+}
+
+form {
+    margin-bottom: 20px;
+    text-align: center;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: inline-block;
+    padding: 10px;
+}
+
+form label {
+    display: block;
+    margin: 10px 0;
+}
+
+form input[type="text"],
+form select {
+    padding: 8px;
+    width: 200px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+form button {
+    margin: 15px;
+    padding: 8px 16px;
+    background-color: #004ba0;
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #0064d2;
+}
+
+.message {
+    text-align: center;
+    font-weight: bold;
+    font-size: large;
+    background-color: white;
+    color: green;
+    margin-bottom: 20px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: #fff;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+table th {
+    background-color: #e1ecf4;
+    color: #333;
+}
+
+table tr:nth-child(even) {
+    background-color: #f3f7fb;
+}
+
+table tr:hover {
+    background-color: #eef5fa;
+}
+
+.torna{
+	display: block;
+    margin: 20px auto; /* auto centra il blocco */
+    text-align: center;
+    background-color: #e4fbff;
+    width: fit-content; /* opzionale, per evitare che prenda tutta la larghezza */
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+a {
+    color: #004ba0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive form e tabella */
+@media (max-width: 1024px) {
+    .credenziali, table {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    table th, table td {
+        font-size: 14px;
+        padding: 6px;
+    }
+    .torna {
+        width: 90%;
+    }
+}
+
+@media (max-width: 800px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+    table {
+        overflow-x: auto;
+        width: 100%;
+    }
+    thead tr {
+        display: none;
+    }
+    tr {
+        margin-bottom: 15px;
+        border-bottom: 2px solid #ccc;
+    }
+    td {
+        position: relative;
+        padding-left: 50%;
+        min-height: 40px;
+        text-align: left;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    td:before {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 45%;
+        white-space: nowrap;
+        font-weight: bold;
+        color: #004ba0;
+        content: attr(data-label);
+    }
+    .torna {
+        width: 100%;
+    }
+}
+
+/* Migliora la visualizzazione dei bottoni nei form dentro la tabella */
+@media (max-width: 600px) {
+
+    form {
+        margin-bottom: 20px;
+        text-align: center;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        display: inline-block;
+        padding: 0px;
+    }
+    form button, .torna {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 8px 0;
+    }
+    .credenziali {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

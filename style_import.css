@@ -1,0 +1,398 @@
+/* Import/Export Database Styles */
+
+.import-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.import-container h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 15px;
+}
+
+.import-container h1 i {
+    margin-right: 15px;
+    color: #3498db;
+}
+
+/* Pulsante Guida Importazione */
+.btn-guida {
+    display: inline-block;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-guida:hover {
+    background: linear-gradient(135deg, #218838, #1e7e34);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-guida i {
+    margin-right: 8px;
+}
+
+/* Pulsante Export Speciale */
+.btn-export-special {
+    display: inline-block;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 3px 12px rgba(40, 167, 69, 0.3);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-export-special:hover {
+    background: linear-gradient(135deg, #218838, #1e7e34);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+    color: white;
+}
+
+.btn-export-special i {
+    margin-right: 8px;
+}
+
+/* Messaggi */
+.messaggio {
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    animation: slideIn 0.5s ease-out;
+}
+
+.messaggio i {
+    margin-right: 12px;
+    font-size: 1.2em;
+}
+
+.messaggio.successo {
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.messaggio.errore {
+    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+/* Sezioni */
+.sezione-import, .sezione-export {
+    margin-bottom: 40px;
+    padding: 25px;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f8f9fa, #ffffff);
+}
+
+.sezione-import h2, .sezione-export h2 {
+    color: #495057;
+    margin-bottom: 20px;
+    font-size: 1.6em;
+    display: flex;
+    align-items: center;
+}
+
+.sezione-import h2 i, .sezione-export h2 i {
+    margin-right: 12px;
+    color: #007bff;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #495057;
+    display: flex;
+    align-items: center;
+}
+
+.form-group label i {
+    margin-right: 8px;
+    color: #6c757d;
+}
+
+.form-group select, .form-group input[type="file"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #fff;
+}
+
+.form-group select:focus, .form-group input[type="file"]:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+}
+
+/* Struttura Info */
+.struttura-container {
+    margin-top: 20px;
+    display: none;
+}
+
+.struttura-info {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    border: 2px solid #ffeaa7;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.struttura-info h4 {
+    color: #856404;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.struttura-info h4 i {
+    margin-right: 10px;
+}
+
+.avviso-struttura {
+    background: #fff;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    border-left: 4px solid #ffc107;
+}
+
+.avviso-struttura code {
+    background: #f8f9fa;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    display: block;
+    margin-top: 10px;
+    word-wrap: break-word;
+    border: 1px solid #dee2e6;
+}
+
+.campi-descrizione {
+    background: #fff;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.campi-descrizione h5 {
+    color: #495057;
+    margin-bottom: 10px;
+}
+
+.campi-descrizione ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.campi-descrizione li {
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.campi-descrizione strong {
+    color: #007bff;
+    font-family: 'Courier New', monospace;
+}
+
+.note-importanti {
+    background: #fff;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 4px solid #dc3545;
+}
+
+.note-importanti h5 {
+    color: #dc3545;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.note-importanti h5 i {
+    margin-right: 8px;
+}
+
+/* Bottoni */
+.btn-import, .btn-export {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.btn-import:hover, .btn-export:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,123,255,0.3);
+}
+
+.btn-import i, .btn-export i {
+    margin-right: 10px;
+}
+
+.btn-import:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Export Options */
+.export-option {
+    background: #fff;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.export-option:hover {
+    border-color: #007bff;
+    box-shadow: 0 4px 15px rgba(0,123,255,0.1);
+}
+
+.export-option h3 {
+    color: #495057;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+.export-option p {
+    color: #6c757d;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+/* Home Link */
+.home-link {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #e9ecef;
+}
+
+.home-link a {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.home-link a:hover {
+    background: linear-gradient(135deg, #20c997, #17a2b8);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40,167,69,0.3);
+}
+
+.home-link a i {
+    margin-right: 10px;
+}
+
+/* Animazioni */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .import-container {
+        margin: 10px;
+        padding: 15px;
+    }
+    
+    .import-container h1 {
+        font-size: 1.8em;
+    }
+    
+    .sezione-import, .sezione-export {
+        padding: 15px;
+    }
+    
+    .avviso-struttura code {
+        font-size: 12px;
+        overflow-x: auto;
+    }
+    
+    .btn-import, .btn-export {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .campi-descrizione ul {
+        padding-left: 15px;
+    }
+    
+    .campi-descrizione li {
+        font-size: 14px;
+    }
+    
+    .form-group select, .form-group input[type="file"] {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+}
