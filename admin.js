@@ -684,7 +684,9 @@ tableBody.addEventListener('click', e => {
         popup.innerHTML = `
             <div style="font-weight:bold; margin-bottom:10px;">Codice: ${escapeHtml(tr.dataset.id)}</div>
             <button id="vediBtn" style="margin-right:12px; padding:6px 18px; background:#007bff; color:#fff; border:none; border-radius:5px; cursor:pointer;">VEDI</button>
-            <button id="modificaBtn" style="padding:6px 18px; background:#28a745; color:#fff; border:none; border-radius:5px; cursor:pointer;">MODIFICA</button>
+            ${window.location.pathname.includes('user.php') ? 
+                '<button id="carrelloBtn" style="margin-right:12px; padding:6px 18px; background:#28a745; color:#fff; border:none; border-radius:5px; cursor:pointer;"><i class="fas fa-shopping-cart"></i> CARRELLO</button>' : 
+                '<button id="modificaBtn" style="margin-right:12px; padding:6px 18px; background:#28a745; color:#fff; border:none; border-radius:5px; cursor:pointer;">MODIFICA</button>'}
             <button id="closePopupBtn" style="margin-left:18px; padding:6px 12px; background:#ccc; color:#333; border:none; border-radius:5px; cursor:pointer;">×</button>
         `;
         document.body.appendChild(popup);
@@ -698,11 +700,24 @@ tableBody.addEventListener('click', e => {
             popup.remove();
         };
 
-        // Listener MODIFICA
-        popup.querySelector('#modificaBtn').onclick = () => {
-            window.location.href = `modifica_prodotto.php?id=${encodeURIComponent(tr.dataset.id)}`;
-            popup.remove();
-        };
+        // Listener MODIFICA o CARRELLO in base alla pagina
+        if (window.location.pathname.includes('user.php')) {
+            const carrelloBtn = popup.querySelector('#carrelloBtn');
+            if (carrelloBtn) {
+                carrelloBtn.onclick = () => {
+                    aggiungiAlCarrello(tr.dataset.id);
+                    popup.remove();
+                };
+            }
+        } else {
+            const modificaBtn = popup.querySelector('#modificaBtn');
+            if (modificaBtn) {
+                modificaBtn.onclick = () => {
+                    window.location.href = `modifica_prodotto.php?id=${encodeURIComponent(tr.dataset.id)}`;
+                    popup.remove();
+                };
+            }
+        }
 
         // Chiudi popup se clicchi fuori
         setTimeout(() => {
@@ -1546,3 +1561,164 @@ const isDark = rootEl.classList.contains('dark-mode');
 localStorage.setItem('theme', isDark ? 'dark' : 'light');
 btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
 });
+
+
+// Funzione per aggiornare il contatore del carrello nel menu
+function updateCartBadge() {
+    fetch('get_cart_count.php')
+        .then(response => response.json())
+        .then(data => {
+            const cartLink = document.querySelector('a[href="carrello.php"]');
+            let badge = cartLink.querySelector('.cart-badge');
+            
+            if (data.count > 0) {
+                if (!badge) {
+                    badge = document.createElement('span');
+                    badge.className = 'cart-badge';
+                    cartLink.appendChild(badge);
+                }
+                badge.textContent = data.count;
+            } else {
+                if (badge) {
+                    badge.remove();
+                }
+            }
+        })
+        .catch(error => console.error('Errore aggiornamento badge:', error));
+}
+
+// Funzione per aggiungere prodotto al carrello (solo per user.php)
+function aggiungiAlCarrello(codiceProdotto) {
+    if (!window.location.pathname.includes('user.php')) {
+        console.error('Carrello disponibile solo nella pagina utenti');
+        return;
+    }
+    
+    // Trova l'ID del prodotto dalla tabella
+    const rows = document.querySelectorAll('tbody tr');
+    let prodottoId = null;
+    
+    for (let row of rows) {
+        if (row.dataset.id === codiceProdotto) {
+            // Cerca l'ID nel data attributes o nell'HTML della riga
+            // Potremmo dover modificare come viene generata la tabella per includere l'ID
+            const cells = row.querySelectorAll('td');
+            if (cells.length > 0) {
+                // Per ora usiamo il codice prodotto come ID
+                // NOTA: Potrebbe essere necessario modificare questa logica in base alla struttura del database
+                prodottoId = codiceProdotto;
+                break;
+            }
+        }
+    }
+    
+    if (!prodottoId) {
+        alert('Errore: Prodotto non trovato');
+        return;
+    }
+    
+    // Mostra indicatore di caricamento
+    showNotification('Aggiungendo al carrello...', 'info');
+    
+    // Invia richiesta AJAX
+    fetch('aggiungi_al_carrello.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `prodotto_id=${encodeURIComponent(prodottoId)}&quantita=1`
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showNotification(data.message, 'success');
+        } else {
+            showNotification('Errore: ' + data.message, 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Errore:', error);
+        showNotification('Errore di connessione', 'error');
+    });
+
+    // Aggiorna il contatore del carrello nel menu
+    updateCartBadge();
+}
+
+// Funzione per mostrare notifiche toast
+function showNotification(message, type = 'info') {
+    // Rimuovi notifiche esistenti
+    document.querySelectorAll('.toast-notification').forEach(n => n.remove());
+    
+    const notification = document.createElement('div');
+    notification.className = `toast-notification toast-${type}`;
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${type === 'success' ? '#d4edda' : type === 'error' ? '#f8d7da' : '#d1ecf1'};
+        color: ${type === 'success' ? '#155724' : type === 'error' ? '#721c24' : '#0c5460'};
+        border: 1px solid ${type === 'success' ? '#c3e6cb' : type === 'error' ? '#f5c6cb' : '#bee5eb'};
+        border-radius: 8px;
+        padding: 12px 20px;
+        z-index: 10000;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        animation: slideInRight 0.3s ease-out;
+        max-width: 300px;
+    `;
+    notification.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Auto-rimozione dopo 3 secondi
+    setTimeout(() => {
+        notification.style.animation = 'slideOutRight 0.3s ease-out';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+// Aggiungi CSS per le animazioni toast (solo una volta)
+if (!document.querySelector('#toast-styles')) {
+    const style = document.createElement('style');
+    style.id = 'toast-styles';
+    style.textContent = `
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOutRight {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+// Funzione per aggiornare il badge del carrello
+function updateCartBadge() {
+    fetch('get_cart_count.php')
+        .then(response => response.json())
+        .then(data => {
+            const cartLink = document.querySelector('a[href="carrello.php"]');
+            let badge = cartLink.querySelector('.cart-badge');
+            
+            if (data.count > 0) {
+                if (!badge) {
+                    badge = document.createElement('span');
+                    badge.className = 'cart-badge';
+                    cartLink.appendChild(badge);
+                }
+                badge.textContent = data.count;
+            } else {
+                if (badge) {
+                    badge.remove();
+                }
+            }
+        })
+        .catch(error => console.error('Errore aggiornamento badge:', error));
+}

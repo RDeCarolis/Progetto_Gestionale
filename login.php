@@ -20,11 +20,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $user = $result->fetch_assoc();
 
                 error_log("Ruolo trovato: >" . $user['role'] . "<");
+                error_log("Debug Login - Username: " . $user['username'] . ", Password input: [hidden], Hash DB: " . substr($user['password'], 0, 20) . "...");
 
                 // Verifica sicura della password hashata
                 if (password_verify($passwordInput, $user['password'])) {
+                    error_log("Debug Login - Password verification: SUCCESS");
                     $_SESSION['ruolo'] = $user['role'];
                     $_SESSION['username'] = $user['username'];
+                    $_SESSION['user_id'] = $user['id']; // Aggiunto per gestire il carrello
 
                     // Reindirizzamento in base al ruolo
                     if ($user['role'] === 'admin') {
@@ -44,9 +47,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
                     exit();
                 } else {
+                    error_log("Debug Login - Password verification: FAILED");
                     $error = "Credenziali errate!";
                 }
             } else {
+                error_log("Debug Login - User not found for username: " . $usernameInput);
                 $error = "Credenziali errate!";
             }
             $stmt->close();
@@ -65,8 +70,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <style>
+    <title>Login</title>    
+    <!-- Font Awesome per le icone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+        <style>
         /* Stili base per il form di login */
         form {
             max-width: 300px;
@@ -124,5 +131,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </label>
         <button type="submit">Accedi</button>
     </form>
+    
+    <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd;">
+        <p>Non hai ancora un account?</p>
+        <a href="registrazione.php" style="color: #007bff; text-decoration: none; font-weight: bold;">
+            <i class="fas fa-user-plus"></i> Registrati qui
+        </a>
+    </div>
 </body>
 </html>

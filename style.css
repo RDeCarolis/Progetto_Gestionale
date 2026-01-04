@@ -270,7 +270,7 @@ p {
     color: #ff0000; /* giallo/arancione per l'icona di errore */
     cursor: pointer;
     display: inline-block;
-    font-size: 20px
+    font-size: 15px
 }
 
 .error-tooltip {
@@ -293,7 +293,7 @@ p {
     display: block;
 }
 
-/* CSS per bottone Resetta Tutto*/
+/* CSS per bottone Riduci Tutto*/
 .btn_res {
     background-color: var(--true-blue);
     color: var(--white);
@@ -333,7 +333,7 @@ p {
     color: #40ff00; /* giallo/arancione per l'icona di errore */
     cursor: pointer;
     display: inline-block;
-    font-size: 20px
+    font-size: 15px
 }
 
 .positive-icon:hover .positive-tooltip {
@@ -354,6 +354,21 @@ p {
     cursor: pointer;
 }
 
+/* Icona Numerativa per CARRELLO */
+.cart-badge {
+    background-color: #fffeb9;
+    color: rgb(0, 0, 0);
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-left: 5px;
+    display: inline-block;
+    min-width: 18px;
+    text-align: center;
+    line-height: 1.2;
+}
+
 /* Pallini colorati per stato */
 .pallino {
     display: inline-block;
@@ -367,8 +382,6 @@ p {
 .pallino_dismesso { background: #dc3545; }
 .pallino_in_esaurimento { background: #ffc107; }
 .pallino_sconosciuto { background: #4a4a4a; }
-
-/* --- Elementi Specifici Nautici --- */
 
 /* Strisce */
 .striped-background {

@@ -2,12 +2,12 @@
 
 // Parametri di connessione
 $servername = "localhost";
-$username   = "root";
-$password   = "";
+$db_username   = "root";
+$db_password   = "";
 $dbname     = "prova";
 
 // Crea connessione
-$conn = new mysqli($servername, $username, $password, $dbname);
+$conn = new mysqli($servername, $db_username, $db_password, $dbname);
 
 // Verifica connessione
 if ($conn->connect_error) {
